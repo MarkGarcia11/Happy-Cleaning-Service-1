@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Palette extracted from the Happy Cleaning Service identity:
+   brand orange #F47C36 (theme color), burnt orange #C25617, espresso #371C02,
+   slate #455A64, and gold #BC8D13. Neutrals are warmed to match.
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", "Iowan Old Style", Georgia, serif;
+
+  --color-brand: #f47c36;
+  --color-brand-deep: #b84f12;
+  --color-brand-soft: #fbe3d1;
+  --color-brand-tint: #fdf4ee;
+  --color-espresso: #371c02;
+  --color-cocoa: #50240b;
+  --color-slate-brand: #455a64;
+  --color-gold: #bc8d13;
+  --color-cream: #fbf8f4;
+  --color-sand: #f3ebe1;
+  --color-ink: #22160c;
+  --color-mist: #e6ddd2;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  [id] {
+    scroll-margin-top: 7rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .field {
+    @apply mt-2 w-full rounded-xl border border-mist bg-white px-4 py-3 text-[15px] text-ink placeholder:text-slate-400 transition-[border-color,box-shadow] duration-300 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/20 aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-red-600/10;
+  }
+}
+
+/* Sky-glass treatment: used sparingly for floating UI and captions. */
+.glass {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.08));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 28px 60px -32px rgb(20 10 0 / 0.55);
+}
+
+.glass-light {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.66));
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 26px 50px -30px rgb(55 28 2 / 0.4);
+}
+
+/* Subtle paper-like grain for dark bands. */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
